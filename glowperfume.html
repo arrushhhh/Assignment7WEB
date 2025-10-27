@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perfume</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="glowperfume.css" />
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="scrollProgress" aria-hidden="true"></div>
+<!-- Toasts -->
+<div id="toastContainer" class="toast-box" aria-live="polite" aria-atomic="true"></div>
+
+<div class="layout">
+  <header>
+    <div class="logo">Glow</div>
+    <div class="cart-btn">
+      <img src="icon.png" alt="cart icon">
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <ul class="side-links">
+      <li class="active"><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#">Discount</a></li>
+    </ul>
+
+    <hr>
+    <div class="side-section">
+      <h4>Brand</h4>
+      <ul class="pill-list" id="brandPool">
+        <li><a href="#">Dior</a></li>
+        <li><a href="#">Chanel</a></li>
+        <li><a href="#">YVES</a></li>
+        <li><a href="#">Valentino</a></li>
+        <li><a href="#">Essens</a></li>
+      </ul>
+    </div>
+
+    <!-- Search + Autocomplete -->
+    <div class="side-section">
+      <h4>Search</h4>
+      <div style="position:relative">
+        <input id="globalSearch" type="text" class="form-control" placeholder="Type to search…" aria-label="Search" />
+        <div id="autocompleteList" class="autocomplete-list" role="listbox" aria-label="Suggestions"></div>
+      </div>
+      <small class="muted">Live filter + highlight</small>
+    </div>
+
+    <div class="language">🌐 English</div>
+    <button id="themeToggle" class="more-btn" type="button" aria-pressed="false">Light mode</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>PERFUME NOTES</h1>
+          <p class="muted">Soft notes, fresh aura, every day.</p>
+          <button id="copyLinkBtn" class="more-btn" type="button" data-copy-text="https://your-deploy.example.com/perfume">
+            Copy page link
+          </button>
+        </div>
+        <!-- Lazy hero image -->
+        <img class="hero-img lazy" data-src="aroma.png"
+             src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="aroma" />
+      </div>
+    </section>
+
+    <div class="cat-row">
+      <div class="container cats-bar">
+        <div class="filter-dropdown">
+          <button class="filter" aria-haspopup="true" aria-expanded="false">FILTER ▾</button>
+          <div class="filter-panel">
+            <ul>
+              <li><a href="#" data-filter="women">Women</a></li>
+              <li><a href="#" data-filter="men">Men</a></li>
+              <li><a href="#" data-filter="sale">Sale</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <section class="products">
+      <div class="container grid" id="productGrid">
+        <article class="card" data-brand="Valentino" data-gender="women">
+          <img class="lazy" data-src="valentino.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="valentino">
+          <h3>Valentino Donna Born in Roma Intense</h3>
+          <h3>100 ml</h3>
+          <p class="price">56 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Yves Saint Laurent" data-gender="men">
+          <img class="lazy" data-src="yves.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="yves">
+          <h3>Yves Saint Laurent</h3>
+          <h3>90 ml</h3>
+          <p class="price">90 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Yves Saint Laurent" data-gender="women">
+          <img class="lazy" data-src="black.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="black opium">
+          <h3>Yves SL "Black Opium"</h3>
+          <h3>50 ml</h3>
+          <p class="price">66 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Dior" data-gender="women">
+          <img class="lazy" data-src="diorr.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="dior">
+          <h3>Miss Dior</h3>
+          <h3>35 ml</h3>
+          <p class="price">36 450 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Essens" data-gender="men">
+          <img class="lazy" data-src="noir.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="noir">
+          <h3>NOIR by ESSENS</h3>
+          <h3>80 ml</h3>
+          <p class="price">200 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Chanel" data-gender="women" data-sale="1">
+          <span class="tag sale">-20%</span>
+          <img class="lazy" data-src="chanel.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="chanel">
+          <h3>CHANCE EAU FRAÎCHE EAU DE TOILETTE</h3>
+          <h3>100 ml</h3>
+          <p class="price"><del>120 000 ₸</del> 96 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Chanel" data-gender="women">
+          <img class="lazy" data-src="chanel2.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="chanel">
+          <h3>CHANCE EAU FRAÎCHE EAU DE TOILETTE</h3>
+          <h3>100 ml</h3>
+          <p class="price">120 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Dior" data-gender="women">
+          <img class="lazy" data-src="jadorer.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="jadore">
+          <h3>Christian Dior J'Adore Eau De Parfum</h3>
+          <h3>100 ml</h3>
+          <p class="price">80 500 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Marso" data-gender="men">
+          <img class="lazy" data-src="marso.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="marso">
+          <h3>Marso M001</h3>
+          <h3>30 ml</h3>
+          <p class="price">15 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Marso" data-gender="women">
+          <img class="lazy" data-src="marsos.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="marso">
+          <h3>Marso M018</h3>
+          <h3>30 ml</h3>
+          <p class="price">105 109 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Vilhelm" data-gender="women">
+          <img class="lazy" data-src="mango.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="mango skin">
+          <h3>Vilhelm Parfumerie MANGO SKIN</h3>
+          <h3>50 ml</h3>
+          <p class="price">120 000 ₸</p>
+        </article>
+
+        <article class="card" data-brand="Versace" data-gender="men">
+          <img class="lazy" data-src="vers.png" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="versace">
+          <h3>VERSACE Eros Eau de Parfum</h3>
+          <h3>50 ml</h3>
+          <p class="price">54 000 ₸</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATS (новая секция со счётчиками) -->
+    <section class="stats">
+      <div class="container stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="count" data-count="15000">0</span><span class="suffix">+</span>
+          </div>
+          <div class="stat-label">Happy customers</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="count" data-count="120">0</span><span class="suffix">+</span>
+          </div>
+          <div class="stat-label">Products</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="count" data-count="8">0</span><span class="suffix">yrs</span>
+          </div>
+          <div class="stat-label">On the market</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="accordion" aria-label="FAQ" id="faq">
+      <div class="container">
+        <h2 class="faq-title">FAQ</h2>
+
+        <article class="accordion-item">
+          <h3 class="accordion-header">How long does the fragrance last?</h3>
+          <div class="accordion-panel">
+            <p>Most of our perfumes last 6–10 hours depending on skin type and concentration.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3 class="accordion-header">Can I return or exchange a perfume?</h3>
+          <div class="accordion-panel">
+            <p>Yes, unopened items can be returned within 14 days with the receipt.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3 class="accordion-header">Do you have testers?</h3>
+          <div class="accordion-panel">
+            <p>We provide sample vials for select fragrances—ask our support team.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h3>Created by: Aruzhan Sabyr, Zhanat Sagynbayeva, Symbat Nogaibay</h3>
+  <div class="newsletter-box">
+    <h2>Contact us</h2>
+    <form id="newsletterForm" novalidate>
+      <input id="newsletterEmail" type="email" placeholder="Enter your email" required>
+      <button id="newsletterSubmit" class="more-btn" type="submit">Subscribe</button>
+      <div class="invalid-feedback" style="display:block"></div>
+    </form>
+  </div>
+
+  <button id="colorBtn" type="button" class="more-btn" aria-label="Change background">
+    Change background
+  </button>
+</footer>
+
+<!-- Page JS -->
+<script src="glowperfume.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Decorative - Glow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="decorative.css" rel="stylesheet">
+  <!-- jQuery (Task 0.1) -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+  <!-- Scroll Progress (Task 4) -->
+  <div id="scrollProgress"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Glow</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="bgToggle" class="btn btn-light bg-btn">Change background</button>
+          </li>
+          <li class="nav-item ms-lg-3 text-white-50 small">
+            <span id="clock" class="d-none d-lg-inline"></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="container-fluid my-4">
+    <div class="row">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 col-md-4 mb-4">
+        <div class="sidebar shadow-sm">
+          <ul class="list-unstyled">
+            <li class="fw-bold mb-2">Menu</li>
+            <li><a href="index.html" class="d-block py-1">Home</a></li>
+            <li><a href="catalog.html" class="d-block py-1">Catalog</a></li>
+            <li><a href="#" class="d-block py-1">About</a></li>
+            <li><a href="#" class="d-block py-1">Contact</a></li>
+            <li><a href="#" class="d-block py-1">Profile</a></li>
+            <li><a href="#" class="d-block py-1">Settings</a></li>
+            <li><a href="#" class="d-block py-1">Discount</a></li>
+          </ul>
+          <hr>
+          <h5 class="fw-bold">Brand</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="d-block py-1">Dior</a></li>
+            <li><a href="#" class="d-block py-1">Estee Lauder</a></li>
+            <li><a href="#" class="d-block py-1">Charlotte Tilbury</a></li>
+            <li><a href="#" class="d-block py-1">Clio</a></li>
+            <li><a href="#" class="d-block py-1">Romand</a></li>
+          </ul>
+
+          <!-- Theme + Sound -->
+          <div class="mt-3">
+            <button id="themeToggle" class="btn btn-outline-dark w-100">Light / Dark</button>
+          </div>
+
+          <div class="mt-3">
+            <h6 class="mb-2">Sound</h6>
+            <audio id="uiSound" controls preload="auto" class="w-100">
+              <source src="songs.mp3" type="audio/mpeg">
+            </audio>
+            <button id="playSound" class="btn btn-outline-secondary w-100 mt-2">Play Sound</button>
+          </div>
+
+          <button id="openPopup" class="btn btn-outline-secondary w-100 mt-3">Subscribe / Sign up</button>
+          <div class="text-center mt-3">🌐 English</div>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="col-lg-9">
+        <section class="text-center mb-5">
+          <h1 class="fw-bold mb-3">DECORATIVE COSMETICS</h1>
+          <p class="text-muted mb-4">adds beauty, makes girls happier and more graceful</p>
+          <img src="233.png" class="img-fluid rounded shadow" alt="Decorative">
+        </section>
+
+        <!-- Search + Promo (Part 1, Task 1-3 & Part 3 Task 8) -->
+        <section class="mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label for="liveSearch" class="form-label">Search products & FAQ</label>
+              <input id="liveSearch" class="form-control" placeholder="Type to filter..." autocomplete="off">
+              <div id="searchSuggest" class="autocomplete-dropdown"></div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Promo code</label>
+              <div class="input-group">
+                <input id="promoCode" class="form-control" value="glow123" readonly>
+                <button id="copyPromo" class="btn btn-outline-secondary" type="button">
+                  <i class="bx bx-copy"></i> Copy
+                </button>
+              </div>
+              <small class="text-muted">Copy to clipboard and get 10% off</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category buttons -->
+        <div class="text-center mb-4">
+          <div id="categoryBar" class="btn-group flex-wrap" role="group" aria-label="Categories">
+            <button class="btn btn-outline-secondary" data-category="foundation">Foundation</button>
+            <button class="btn btn-outline-secondary" data-category="concealer">Concealer</button>
+            <button class="btn btn-outline-secondary" data-category="contouring">Contouring</button>
+            <button class="btn btn-outline-secondary" data-category="blush">Blush</button>
+            <button class="btn btn-outline-secondary" data-category="mascara">Mascara</button>
+            <button class="btn btn-outline-secondary" data-category="highlighter">Highlighter</button>
+            <button class="btn btn-outline-secondary" data-category="palette">Palette</button>
+            <button class="btn btn-outline-secondary" data-category="lips">Lips</button>
+            <button class="btn btn-secondary" data-category="all">All</button>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <section id="productList" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+          <div class="col" data-category="foundation">
+            <div class="card h-100 shadow-sm product-card">
+              <img src="e1.png" alt="">
+              <div class="card-body">
+                <h6 class="card-title fw-bold">Double Wear Stay-in-Place Foundation SPF 10</h6>
+                <p>30 ml</p>
+                <p class="fw-bold text-primary">32 000 tg</p>
+              </div>
+            </div>
+          </div>
+          <div class="col" data-category="contouring">
+            <div class="card h-100 shadow-sm product-card">
+              <img src="kk.png" alt="">
+              <div class="card-body">
+                <h6 class="card-title fw-bold">Charlotte Tilbury Hollywood Cream Contouring Cream</h6>
+                <p>4.8 g</p>
+                <p class="fw-bold text-primary">11 800 tg</p>
+              </div>
+            </div>
+          </div>
+          <div class="col" data-category="highlighter">
+            <div class="card h-100 shadow-sm product-card">
+              <img src="pp2.png" alt="">
+              <div class="card-body">
+                <span class="badge bg-info text-dark mb-2">NEW</span>
+                <h6 class="card-title fw-bold">Influence Beauty Lunar Highlighter</h6>
+                <p>30 ml</p>
+                <p class="fw-bold text-primary">6500 tg</p>
+              </div>
+            </div>
+          </div>
+          <div class="col" data-category="blush">
+            <div class="card h-100 shadow-sm product-card">
+              <img src="rare3.png" alt="">
+              <div class="card-body">
+                <span class="badge bg-danger mb-2">-10%</span>
+                <h6 class="card-title fw-bold">Soft Pinch Liquid Blush Mini Size</h6>
+                <p>3.2 ml</p>
+                <p><del>27 000 tg</del> <span class="text-success fw-bold">24 300 tg</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="col" data-category="foundation">
+            <div class="card h-100 shadow-sm product-card">
+              <img src="dior.png" alt="">
+              <div class="card-body">
+                <span class="badge bg-danger mb-2">-7%</span>
+                <h6 class="card-title fw-bold">DIOR Forever skin glow</h6>
+                <p>30 ml</p>
+                <p><del>33 000 tg</del> <span class="text-success fw-bold">30 690 tg</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic products (from array) -->
+        <section class="container my-5">
+          <h3 class="fw-bold text-center mb-4">Recommended Products (from array)</h3>
+          <div id="dynamicProducts" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4"></div>
+        </section>
+
+        <!-- Counters (Task 5) -->
+        <section class="my-5 counters bg-white rounded-4 p-4 shadow-sm">
+          <div class="row text-center">
+            <div class="col">
+              <div class="counter" data-target="1000">0</div>
+              <div class="small text-muted">Happy Clients</div>
+            </div>
+            <div class="col">
+              <div class="counter" data-target="250">0</div>
+              <div class="small text-muted">Products</div>
+            </div>
+            <div class="col">
+              <div class="counter" data-target="42">0</div>
+              <div class="small text-muted">Awards</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="my-5">
+          <h3 class="fw-bold text-center mb-4">FAQ</h3>
+          <div class="d-grid gap-3" id="faqBlock">
+            <div class="faq-item">
+              <button class="faq-q w-100 text-start p-3 bg-transparent border-0 fw-semibold">How long is delivery?</button>
+              <div class="faq-a">
+                <p class="mb-0">Standard delivery takes 2–5 business days. Express options are available at checkout.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q w-100 text-start p-3 bg-transparent border-0 fw-semibold">Can I return a product?</button>
+              <div class="faq-a">
+                <p class="mb-0">Yes, unopened items can be returned within 14 days. Please keep your receipt.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q w-100 text-start p-3 bg-transparent border-0 fw-semibold">Is your makeup cruelty-free?</button>
+              <div class="faq-a">
+                <p class="mb-0">We partner only with brands that provide cruelty-free certifications.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rating -->
+        <section class="my-5 text-center">
+          <div id="rating"></div>
+        </section>
+
+        <!-- Lazy Gallery (Task 9) -->
+        <section class="my-5">
+          <h3 class="fw-bold text-center mb-4">Media Gallery (lazy)</h3>
+          <div class="row g-3">
+            <div class="col-6 col-md-4">
+              <img class="img-fluid rounded shadow-sm lazy" data-src="888.jpg" alt="img1" />
+            </div>
+            <div class="col-6 col-md-4">
+              <img class="img-fluid rounded shadow-sm lazy" data-src="999.jpg" alt="img2" />
+            </div>
+            <div class="col-6 col-md-4">
+              <img class="img-fluid rounded shadow-sm lazy" data-src="77.jpg" alt="img3" />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact container my-5">
+    <h4>Contact Us</h4>
+    <form id="footerForm" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label>Email</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="col-md-6">
+        <label>Message</label>
+        <input type="text" class="form-control" id="message" placeholder="Write your message" required>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" id="submitBtn">Send</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h5 class="style bold"> Symbat Nogaibay, Sagynbaeva Zhanat, Sabyr Aryzhan</h5>
+    <h6 class="small text-muted">2025 Glow Skincare</h6>
+  </footer>
+
+  <!-- Toast zone (Task 7) -->
+  <div class="toast-zone" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup-backdrop" aria-hidden="true">
+    <div class="position-relative popup-card p-4">
+      <button class="close-x" id="closePopup" aria-label="Close">&times;</button>
+      <h4 class="mb-3">Join Glow</h4>
+      <form id="signupForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="suEmail">Email</label>
+          <input id="suEmail" type="email" class="form-control" placeholder=".....@gmail.com" required>
+          <div class="invalid-feedback">Enter a valid email.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="suPass">Password</label>
+          <input id="suPass" type="password" class="form-control" placeholder="7+ " minlength="8" required>
+          <div class="invalid-feedback">Password must be at least 8 characters.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="suPass2">Confirm password</label>
+          <input id="suPass2" type="password" class="form-control" required>
+          <div class="invalid-feedback">Passwords must match.</div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Create account</button>
+        <div id="signupSuccess" class="text-success mt-3 d-none"><i class="bx bx-check-circle"></i> Account created!</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="decorative.js"></script>
+</body>
+</html>

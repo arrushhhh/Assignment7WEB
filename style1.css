@@ -1,0 +1,388 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  body {
+    background: linear-gradient(to bottom, #e1e6e0, #d9dcce);
+    color: #222;
+    overflow-x: hidden;
+  }
+  
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #f5f5f5;  
+       
+    border-radius: 25px;   
+    padding: 15px 25px;
+    border: 2px solid #e2e2e2;
+    margin: 10px auto;       
+    width: 90%;             
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1); 
+  }
+  
+  h1 {
+    font-size: 2rem; /* mobile default */
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+  }
+  
+  @media (min-width: 1200px) {
+    h1 { font-size: 4rem; }
+    h2 { font-size: 2.5rem; }
+  }
+
+  header nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  header .logo {
+    font-size: 1rem;
+    color: #999;
+  }
+  header nav a:hover {
+    color: #4a90e2;
+  }
+  
+  .cart-btn img {
+    width: 50px;
+    height: auto;
+  }
+
+
+  
+  /* Footer */
+  
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;  
+    border: 2px solid #eeeeee;   
+    border-radius: 25px;   
+    padding: 10px 30px;
+    margin: 10px auto;       
+    width: 100%;             
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+  }
+  
+
+
+
+
+
+.catalog {
+    padding: 60px 40px 70px;
+    text-align: center;
+  }
+  
+  .catalog h1 {
+    font-size: 2.5rem;
+    margin-bottom: 80px;
+    color: #ffffff;
+  }
+  
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+  }
+  
+  .product-card {
+    background: #fffefe;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(8, 8, 8, 0.05);
+    transition: transform 0.3s ease;
+  }
+
+
+  .product-card nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  
+  .product-card:hover {
+    transform: translateY(-10px);
+  }
+  
+  .product-card img {
+    height: 200px;
+    margin-bottom: 0px;
+  }
+  
+  .product-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0px;
+  }
+  
+  .product-card p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 1px;
+  }
+  
+  
+  
+  /* Active nav link */
+  header nav a.active {
+    color: #3c5b7e;
+    font-weight: bold;
+  }
+
+
+  @media (max-width: 1100px) {
+    .product-info { grid-template-columns: 360px 1fr; }
+    .card { width: calc((100% - 24px) / 2); }
+  }
+  @media (max-width: 900px) {
+    .grid-shell {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "main"
+        "sidebar"
+        "footer";
+    }
+  }
+  @media (max-width: 768px) {
+    .product-info { grid-template-columns: 1fr; gap: 20px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .card { width: 100%; }
+    .gallery { grid-template-columns: 1fr; }
+  }
+  
+  
+
+
+
+
+
+
+
+  
+  .btn-glow {
+    background-color: #7aa259;
+    border: none;
+    border-radius: 25px;
+    color: rgb(238, 242, 234);
+    font-size: 1.2rem;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-glow:hover {
+    background-color: #c6db62;
+    transform: scale(1.1);
+  }
+  
+  .animate-glow {
+    animation: glowEffect 1.5s ease-in-out;
+  }
+  
+  @keyframes glowEffect {
+    0% {
+      transform: scale(1);
+      filter: brightness(1);
+      box-shadow: none;
+    }
+    50% {
+      transform: scale(1.1);
+      filter: brightness(1.4);
+      box-shadow: 0 0 30px #7aa259;
+    }
+    100% {
+      transform: scale(1);
+      filter: brightness(1);
+      box-shadow: none;
+    }
+  }
+
+
+  #themeToggle2 {
+    border-radius: 30px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+  }
+  
+  #themeToggle2:hover {
+    transform: scale(1.05);
+  }
+  
+
+  /* Night Mode Accordion */
+body.night-mode .accordion-header {
+  background-color: #222;  /* Dark header */
+  color: #fff;             /* White text */
+}
+
+body.night-mode .accordion-content {
+  background-color: #111;  /* Dark content area */
+  color: #fff;             /* White text */
+  border-top: 1px solid #333;
+}
+
+
+body.night-mode footer {
+  background-color: #948f8f;
+  color: #0a0a0a;
+  border-color: #222;
+}
+body.night-mode button {
+  background-color: #514e4e;
+  color: #fff;
+  border-color: #363636;
+}
+
+body.night-mode {
+  background: linear-gradient(to bottom, #4e564d, #6c7254); /* Full black background */
+  color: #ffffff;             /* White text */
+  transition: all 0.4s ease;
+}
+
+/* Night Mode Cards Creative Styles */
+body.night-mode .card {
+  background: linear-gradient(135deg, #1f1f1f, #333); /* gradient */
+  color: #fff;
+  border-radius: 20px;
+  transition: transform 0.4s, background 0.4s, color 0.4s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+
+}
+
+
+/* Card text styling */
+body.night-mode .card .card-title {
+  color: #c9bf83;       /* Gold-ish color for titles */
+  text-shadow: 1px 1px 4px #000;
+  font-weight: bold;
+}
+
+body.night-mode .card .card-text {
+  color: #f0f0f0;       /* Light gray for description */
+  font-style: italic;
+  text-shadow: 0.5px 0.5px 3px #000;
+}
+
+/* Card buttons in Night Mode */
+body.night-mode .card .btn {
+  background: #444;
+  color: #fff;
+  border: 1px solid #555;
+  transition: all 0.3s;
+}
+
+body.night-mode .card .btn:hover {
+  background: #ffd700;
+  color: #111;
+  transform: scale(1.05);
+}
+
+
+#languageSelector {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Night Mode styling */
+body.night-mode header {
+  background-color: #333;
+  color:#e7e4e4;
+  border-bottom: 1px solid #333;
+}
+
+body.night-mode #languageSelector {
+  background-color: #222;
+  color: #fff;
+  border-color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*  Creative Navbar Theme */
+.navbar {
+  background: #ccc;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #000000 !important;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+}
+.nav-link {
+  color: #000000 !important;
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: #234c0e !important;
+}
+
+/* Live Search dropdown */
+#liveList {
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.9);
+}
+#liveList li:hover {
+  background: #a2e19e;
+  color: #1e3d1a;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#liveSearchInput {
+  border-radius: 6px 0 0 6px;
+  border-color: #477944;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: box-shadow 0.3s;
+}
+#liveSearchInput:focus {
+  box-shadow: 0 0 10px #466840;
+  border-color: #26461f;
+}
+
+/* Button tweaks */
+.btn-outline-secondary {
+  color: #2c5324;
+  border-color: #2c5324;
+}
+.btn-outline-secondary:hover {
+  background: #84d773;
+  color: #fff;
+}
+
+/* Subtle glowing hover for cards */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}

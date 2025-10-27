@@ -1,0 +1,620 @@
+/* Global Typography */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to bottom, #e1e6e0, #d9dcce);
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* Responsive headings */
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+h5 {
+  font-size: 1.1rem;
+}
+p {
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2rem; }
+  h5 { font-size: 1.2rem; }
+  p { font-size: 1rem; }
+}
+@media (min-width: 1200px) {
+  h1 { font-size: 4rem; }
+  h2 { font-size: 2.5rem; }
+  h5 { font-size: 1.3rem; }
+  p { font-size: 1.05rem; }
+}
+
+.card{
+  background: linear-gradient(135deg, #e0dddd, #d4d1d1); /* gradient */
+  color: #141313;
+  border-radius: 20px;
+  transition: transform 0.4s, background 0.4s, color 0.4s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+
+}
+/* Cards hover effect */
+.card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s;
+}
+
+
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f5f5f5;  
+  border: 2px solid #eeeeee;   
+  border-radius: 25px;   
+  padding: 10px 30px;
+  margin: 10px auto;      
+  width: 100%;             
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+
+/* Accordion Styles */
+.accordion-item {
+  border-radius: 15px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+.accordion-header {
+  background: #f8f9fa;
+  padding: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  background: #fff;
+  padding: 0 15px;
+  transition: max-height 0.3s ease;
+}
+
+/* Popup Form */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.popup-content {
+  background: rgb(247, 250, 247);
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#themeToggle {
+  border-radius: 30px;
+  padding: 8px 18px;
+  transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+  transform: scale(1.05);
+}
+
+/* Night Mode */
+body.night-mode {
+  background: linear-gradient(to bottom, #4e564d, #6c7254); /* Full black background */
+  color: #ffffff;             /* White text */
+  transition: all 0.4s ease;
+}
+
+/* Cards, buttons, inputs for contrast */
+
+
+body.night-mode button {
+  background-color: #514e4e;
+  color: #fff;
+  border-color: #363636;
+}
+
+
+/* Footer */
+body.night-mode footer {
+  background-color: #948f8f;
+  color: #0a0a0a;
+  border-color: #222;
+}
+
+
+/* Night Mode Accordion */
+body.night-mode .accordion-header {
+  background-color: #222;  /* Dark header */
+  color: #fff;             /* White text */
+}
+
+body.night-mode .accordion-content {
+  background-color: #111;  /* Dark content area */
+  color: #fff;             /* White text */
+  border-top: 1px solid #333;
+}
+
+
+
+
+/* Night Mode Cards Creative Styles */
+body.night-mode .card {
+  background: linear-gradient(135deg, #1f1f1f, #333); /* gradient */
+  color: #fff;
+  border-radius: 20px;
+  transition: transform 0.4s, background 0.4s, color 0.4s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+
+}
+
+
+/* Card text styling */
+body.night-mode .card .card-title {
+  color: #c9bf83;       /* Gold-ish color for titles */
+  text-shadow: 1px 1px 4px #000;
+  font-weight: bold;
+}
+
+body.night-mode .card .card-text {
+  color: #f0f0f0;       /* Light gray for description */
+  font-style: italic;
+  text-shadow: 0.5px 0.5px 3px #000;
+}
+
+/* Card buttons in Night Mode */
+body.night-mode .card .btn {
+  background: #444;
+  color: #fff;
+  border: 1px solid #555;
+  transition: all 0.3s;
+}
+
+body.night-mode .card .btn:hover {
+  background: #ffd700;
+  color: #111;
+  transform: scale(1.05);
+}
+
+
+#languageSelector {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Night Mode styling */
+body.night-mode header {
+  background-color: #333;
+  border-bottom: 1px solid #333;
+}
+
+body.night-mode #languageSelector {
+  background-color: #222;
+  color: #fff;
+  border-color: #555;
+}
+
+
+
+/* ----------- CREATIVE RATING ----------- */
+.creative-rating {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  margin-top: 10px;
+}
+
+.creative-rating .star {
+  color: #686964;
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.creative-rating .star:hover,
+.creative-rating .star.hovered {
+  color: #d0d48b;
+  transform: scale(1.2) rotate(-10deg);
+  text-shadow: 0 0 10px rgba(119, 139, 93, 0.8);
+}
+
+.creative-rating .star.active {
+  color: #91cb7e;
+  text-shadow: 0 0 15px rgba(133, 163, 125, 0.9);
+}
+
+.rating-text {
+  text-align: start;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Night mode support */
+body.night-mode .creative-rating .star {
+  color: #444;
+}
+
+body.night-mode .creative-rating .star.active {
+  color: #ffda79;
+  text-shadow: 0 0 15px #ffda79;
+}
+
+body.night-mode .rating-text {
+  color: #aaa;
+}
+
+
+#dynamicMessage {
+  transition: all 0.6s ease;
+  color: #747646;
+}
+
+#changeMessageBtn {
+  background-color: #747646;
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+#changeMessageBtn:hover {
+  transform: scale(1.1);
+  background-color: #555821;
+}
+
+
+/* Glow effect */
+.glow {
+  animation: glowAnimation 0.5s ease-in-out;
+}
+
+@keyframes glowAnimation {
+  0%   { box-shadow: 0 0 0px rgba(255, 215, 0, 0); transform: scale(1); }
+  50%  { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); transform: scale(1.05); }
+  100% { box-shadow: 0 0 0px rgba(255, 215, 0, 0); transform: scale(1); }
+}
+
+/* Optional: thumbnail hover effect */
+.thumb:hover {
+  cursor: pointer;
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+
+
+/* ========== base / your existing styles should be kept/extended ========== */
+/* add any of your existing rules here or keep your style.css and append these */
+
+/* Progress bar (Task 4) */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, #5f7e50, #5f9164, #3c5346, #63a460);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  transition: width 0.12s linear;
+}
+
+/* Live search / autocomplete */
+.autocomplete-list {
+  position: relative;
+  z-index: 20;
+}
+.autocomplete-suggestion {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #eee;
+  cursor: pointer;
+}
+.autocomplete-suggestion:hover,
+.autocomplete-suggestion.active {
+  background: #80bd8f;
+}
+
+/* Highlighting (Task 3) */
+.search-highlight {
+  background: #fffb91;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* Counters */
+.counter {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Toast / notification (Task 7) */
+#toastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+}
+.toast-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  min-width: 200px;
+}
+
+/* Copy tooltip (Task 8) */
+.copy-tooltip {
+  margin-top: 8px;
+  color: #1b7bd6;
+}
+
+/* Spinner in button (Task 6) */
+.btn-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-spinner .spinner-border {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+/* Tiny inline copy button */
+.btn-copy-inline {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  padding: 4px 6px;
+}
+
+/* Popup subscription modal simple */
+.popup {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  z-index: 9998;
+}
+.popup-content {
+  background: white;
+  padding: 18px;
+  border-radius: 8px;
+  width: 320px;
+  max-width: 90%;
+}
+.popup .close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  cursor: pointer;
+}
+
+/* a bit spacing for live list */
+#liveList .list-group-item { cursor: default; }
+
+/* Highlighted element styling when search matches in FAQ or product titles */
+mark.search-highlight {
+  background: linear-gradient(90deg,#fff2aa,#ffd6a5);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+
+
+
+/*  Creative Navbar Theme */
+.navbar {
+  background: #ccc;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #000000 !important;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+}
+.nav-link {
+  color: #000000 !important;
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: #234c0e !important;
+}
+
+/* Live Search dropdown */
+#liveList {
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.9);
+}
+#liveList li:hover {
+  background: #a2e19e;
+  color: #1e3d1a;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#liveSearchInput {
+  border-radius: 6px 0 0 6px;
+  border-color: #477944;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: box-shadow 0.3s;
+}
+#liveSearchInput:focus {
+  box-shadow: 0 0 10px #466840;
+  border-color: #26461f;
+}
+
+/* Button tweaks */
+.btn-outline-secondary {
+  color: #2c5324;
+  border-color: #2c5324;
+}
+.btn-outline-secondary:hover {
+  background: #84d773;
+  color: #fff;
+}
+
+/* Subtle glowing hover for cards */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+
+/*  Creative Animated Counter Card */
+.counter-card {
+  background: linear-gradient(135deg, #445940, #526f4c, #678d67);
+  border-radius: 20px;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+.counter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); opacity: 0.4; }
+  50% { transform: translateX(100%); opacity: 0.8; }
+  100% { transform: translateX(200%); opacity: 0.4; }
+}
+.counter-item {
+  flex: 1 1 100px;
+  animation: floatUp 2s ease-in-out infinite alternate;
+}
+@keyframes floatUp {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-6px); }
+}
+.counter-item .counter-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.counter-item .counter {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.counter-item p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+
+/* Copy Snippet Creative Card */
+.snippet-card {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.snippet-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+.copy-snippet {
+  background: linear-gradient(90deg, #465543, #6c9463);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: inline-block;
+  font-size: 1.1rem;
+  user-select: all;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.copy-btn {
+  background: #a2be9d;
+  color: #1c3b1c;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.copy-btn:hover {
+  background: #a2e19e;
+  color: #000;
+  transform: scale(1.05);
+}
+.copy-tooltip {
+  display: none;
+  font-size: 0.9rem;
+  color: #2c5324;
+  animation: fadePop 0.6s ease forwards;
+}
+@keyframes fadePop {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+
+
+@media (min-width: 768px) {
+  .counter-card, .snippet-card {
+    flex: 1 1 48%; 
+  }
+}
+
+@media (max-width: 767px) {
+  .counter-card, .snippet-card {
+    flex: 1 1 100%; 
+  }
+}
+
+.counter-snippet-wrapper {
+  max-width: 1100px;    
+  margin: 0 auto;          
+  padding: 0 20px;         
+}
+
+
+.counter-snippet-wrapper {
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+
+.counter-card, .snippet-card {
+  flex: 1 1 48%;
+  margin: 0 10px;
+  border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+  .counter-card, .snippet-card {
+    flex: 1 1 100%;
+    margin: 10px 0;
+  }
+}
